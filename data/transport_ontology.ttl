@@ -1,0 +1,458 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rule: <http://route-solver.org/rules#> .
+@prefix ts: <http://route-solver.org/transport#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+rule:rule_avoid_dirt a rule:PenaltyRule ;
+    rule:conditionAttribute "surface"@ru ;
+    rule:conditionOperator "=="@ru ;
+    rule:conditionValue "dirt"@ru ;
+    rule:penaltyValue "200.0"^^xsd:float ;
+    rule:ruleType "soft"@ru ;
+    rdfs:comment "Грунтовка — штраф 200 к весу"@ru .
+
+rule:rule_avoid_toll a rule:PenaltyRule ;
+    rule:conditionAttribute "isToll"@ru ;
+    rule:conditionOperator "=="@ru ;
+    rule:conditionValue "True"@ru ;
+    rule:penaltyValue "1000.0"^^xsd:float ;
+    rule:ruleType "soft"@ru ;
+    rdfs:comment "Платная дорога — штраф 1000 к весу"@ru .
+
+rule:rule_pedestrian_zone a rule:FilteringRule ;
+    rule:action "exclude_edge"@ru ;
+    rule:conditionAttribute "isPedestrianZone"@ru ;
+    rule:conditionOperator "=="@ru ;
+    rule:conditionValue "True"@ru ;
+    rule:ruleType "hard"@ru ;
+    rdfs:comment "Пешеходная зона — исключить для ТС"@ru .
+
+rule:rule_prefer_asphalt a rule:PenaltyRule ;
+    rule:conditionAttribute "surface"@ru ;
+    rule:conditionOperator "!="@ru ;
+    rule:conditionValue "asphalt"@ru ;
+    rule:penaltyValue "50.0"^^xsd:float ;
+    rule:ruleType "soft"@ru ;
+    rdfs:comment "Не асфальт — штраф 50 к весу"@ru .
+
+rule:rule_weight_limit a rule:FilteringRule ;
+    rule:action "exclude_edge"@ru ;
+    rule:conditionAttribute "maxWeight"@ru ;
+    rule:conditionOperator "<"@ru ;
+    rule:conditionValue "user_max_weight"@ru ;
+    rule:ruleType "hard"@ru ;
+    rdfs:comment "Если max_weight ребра < массы ТС пользователя — исключить ребро"@ru .
+
+ts:Attribute a owl:Class ;
+    rdfs:label "Атрибут"@ru .
+
+ts:HardConstraint a owl:Class ;
+    rdfs:subClassOf ts:Constraint .
+
+ts:SoftConstraint a owl:Class ;
+    rdfs:subClassOf ts:Constraint .
+
+ts:baseWeight a owl:DatatypeProperty ;
+    rdfs:domain ts:Edge ;
+    rdfs:range xsd:float .
+
+ts:edge_e1 a ts:Edge ;
+    ts:baseWeight "3"^^xsd:float ;
+    ts:fromVertex ts:vertex_A ;
+    ts:isPedestrianZone false ;
+    ts:isToll false ;
+    ts:maxWeight "20"^^xsd:float ;
+    ts:surface ts:surface_asphalt ;
+    ts:toVertex ts:vertex_B .
+
+ts:edge_e10 a ts:Edge ;
+    ts:baseWeight "5"^^xsd:float ;
+    ts:fromVertex ts:vertex_E ;
+    ts:isPedestrianZone false ;
+    ts:isToll true ;
+    ts:maxWeight "20"^^xsd:float ;
+    ts:surface ts:surface_asphalt ;
+    ts:toVertex ts:vertex_B .
+
+ts:edge_e11 a ts:Edge ;
+    ts:baseWeight "3"^^xsd:float ;
+    ts:fromVertex ts:vertex_E ;
+    ts:isPedestrianZone false ;
+    ts:isToll false ;
+    ts:maxWeight "20"^^xsd:float ;
+    ts:surface ts:surface_asphalt ;
+    ts:toVertex ts:vertex_F .
+
+ts:edge_e12 a ts:Edge ;
+    ts:baseWeight "3"^^xsd:float ;
+    ts:fromVertex ts:vertex_F ;
+    ts:isPedestrianZone false ;
+    ts:isToll false ;
+    ts:maxWeight "20"^^xsd:float ;
+    ts:surface ts:surface_asphalt ;
+    ts:toVertex ts:vertex_E .
+
+ts:edge_e13 a ts:Edge ;
+    ts:baseWeight "4"^^xsd:float ;
+    ts:fromVertex ts:vertex_C ;
+    ts:isPedestrianZone false ;
+    ts:isToll false ;
+    ts:maxWeight "20"^^xsd:float ;
+    ts:surface ts:surface_asphalt ;
+    ts:toVertex ts:vertex_E .
+
+ts:edge_e14 a ts:Edge ;
+    ts:baseWeight "4"^^xsd:float ;
+    ts:fromVertex ts:vertex_E ;
+    ts:isPedestrianZone false ;
+    ts:isToll false ;
+    ts:maxWeight "20"^^xsd:float ;
+    ts:surface ts:surface_asphalt ;
+    ts:toVertex ts:vertex_C .
+
+ts:edge_e15 a ts:Edge ;
+    ts:baseWeight "10"^^xsd:float ;
+    ts:fromVertex ts:vertex_A ;
+    ts:isPedestrianZone true ;
+    ts:isToll false ;
+    ts:maxWeight "5"^^xsd:float ;
+    ts:surface ts:surface_asphalt ;
+    ts:toVertex ts:vertex_C .
+
+ts:edge_e16 a ts:Edge ;
+    ts:baseWeight "4"^^xsd:float ;
+    ts:fromVertex ts:vertex_C ;
+    ts:isPedestrianZone false ;
+    ts:isToll false ;
+    ts:maxWeight "20"^^xsd:float ;
+    ts:surface ts:surface_asphalt ;
+    ts:toVertex ts:vertex_G .
+
+ts:edge_e17 a ts:Edge ;
+    ts:baseWeight "4"^^xsd:float ;
+    ts:fromVertex ts:vertex_G ;
+    ts:isPedestrianZone false ;
+    ts:isToll false ;
+    ts:maxWeight "20"^^xsd:float ;
+    ts:surface ts:surface_asphalt ;
+    ts:toVertex ts:vertex_C .
+
+ts:edge_e18 a ts:Edge ;
+    ts:baseWeight "3"^^xsd:float ;
+    ts:fromVertex ts:vertex_G ;
+    ts:isPedestrianZone false ;
+    ts:isToll false ;
+    ts:maxWeight "20"^^xsd:float ;
+    ts:surface ts:surface_asphalt ;
+    ts:toVertex ts:vertex_H .
+
+ts:edge_e19 a ts:Edge ;
+    ts:baseWeight "3"^^xsd:float ;
+    ts:fromVertex ts:vertex_H ;
+    ts:isPedestrianZone false ;
+    ts:isToll false ;
+    ts:maxWeight "20"^^xsd:float ;
+    ts:surface ts:surface_asphalt ;
+    ts:toVertex ts:vertex_G .
+
+ts:edge_e2 a ts:Edge ;
+    ts:baseWeight "3"^^xsd:float ;
+    ts:fromVertex ts:vertex_B ;
+    ts:isPedestrianZone false ;
+    ts:isToll false ;
+    ts:maxWeight "20"^^xsd:float ;
+    ts:surface ts:surface_asphalt ;
+    ts:toVertex ts:vertex_A .
+
+ts:edge_e20 a ts:Edge ;
+    ts:baseWeight "3"^^xsd:float ;
+    ts:fromVertex ts:vertex_G ;
+    ts:isPedestrianZone false ;
+    ts:isToll false ;
+    ts:maxWeight "10"^^xsd:float ;
+    ts:surface ts:surface_cobblestone ;
+    ts:toVertex ts:vertex_I .
+
+ts:edge_e21 a ts:Edge ;
+    ts:baseWeight "3"^^xsd:float ;
+    ts:fromVertex ts:vertex_I ;
+    ts:isPedestrianZone false ;
+    ts:isToll false ;
+    ts:maxWeight "10"^^xsd:float ;
+    ts:surface ts:surface_cobblestone ;
+    ts:toVertex ts:vertex_G .
+
+ts:edge_e22 a ts:Edge ;
+    ts:baseWeight "3"^^xsd:float ;
+    ts:fromVertex ts:vertex_I ;
+    ts:isPedestrianZone false ;
+    ts:isToll false ;
+    ts:maxWeight "20"^^xsd:float ;
+    ts:surface ts:surface_asphalt ;
+    ts:toVertex ts:vertex_J .
+
+ts:edge_e23 a ts:Edge ;
+    ts:baseWeight "3"^^xsd:float ;
+    ts:fromVertex ts:vertex_J ;
+    ts:isPedestrianZone false ;
+    ts:isToll false ;
+    ts:maxWeight "20"^^xsd:float ;
+    ts:surface ts:surface_asphalt ;
+    ts:toVertex ts:vertex_I .
+
+ts:edge_e24 a ts:Edge ;
+    ts:baseWeight "4"^^xsd:float ;
+    ts:fromVertex ts:vertex_J ;
+    ts:isPedestrianZone false ;
+    ts:isToll false ;
+    ts:maxWeight "6"^^xsd:float ;
+    ts:surface ts:surface_dirt ;
+    ts:toVertex ts:vertex_D .
+
+ts:edge_e25 a ts:Edge ;
+    ts:baseWeight "4"^^xsd:float ;
+    ts:fromVertex ts:vertex_D ;
+    ts:isPedestrianZone false ;
+    ts:isToll false ;
+    ts:maxWeight "6"^^xsd:float ;
+    ts:surface ts:surface_dirt ;
+    ts:toVertex ts:vertex_J .
+
+ts:edge_e26 a ts:Edge ;
+    ts:baseWeight "4"^^xsd:float ;
+    ts:fromVertex ts:vertex_F ;
+    ts:isPedestrianZone false ;
+    ts:isToll false ;
+    ts:maxWeight "20"^^xsd:float ;
+    ts:surface ts:surface_asphalt ;
+    ts:toVertex ts:vertex_K .
+
+ts:edge_e27 a ts:Edge ;
+    ts:baseWeight "4"^^xsd:float ;
+    ts:fromVertex ts:vertex_K ;
+    ts:isPedestrianZone false ;
+    ts:isToll false ;
+    ts:maxWeight "20"^^xsd:float ;
+    ts:surface ts:surface_asphalt ;
+    ts:toVertex ts:vertex_F .
+
+ts:edge_e28 a ts:Edge ;
+    ts:baseWeight "4"^^xsd:float ;
+    ts:fromVertex ts:vertex_K ;
+    ts:isPedestrianZone false ;
+    ts:isToll false ;
+    ts:maxWeight "15"^^xsd:float ;
+    ts:surface ts:surface_asphalt ;
+    ts:toVertex ts:vertex_L .
+
+ts:edge_e29 a ts:Edge ;
+    ts:baseWeight "4"^^xsd:float ;
+    ts:fromVertex ts:vertex_L ;
+    ts:isPedestrianZone false ;
+    ts:isToll false ;
+    ts:maxWeight "15"^^xsd:float ;
+    ts:surface ts:surface_asphalt ;
+    ts:toVertex ts:vertex_K .
+
+ts:edge_e3 a ts:Edge ;
+    ts:baseWeight "4"^^xsd:float ;
+    ts:fromVertex ts:vertex_B ;
+    ts:isPedestrianZone false ;
+    ts:isToll false ;
+    ts:maxWeight "20"^^xsd:float ;
+    ts:surface ts:surface_asphalt ;
+    ts:toVertex ts:vertex_C .
+
+ts:edge_e30 a ts:Edge ;
+    ts:baseWeight "4"^^xsd:float ;
+    ts:fromVertex ts:vertex_H ;
+    ts:isPedestrianZone false ;
+    ts:isToll false ;
+    ts:maxWeight "8"^^xsd:float ;
+    ts:surface ts:surface_gravel ;
+    ts:toVertex ts:vertex_L .
+
+ts:edge_e31 a ts:Edge ;
+    ts:baseWeight "4"^^xsd:float ;
+    ts:fromVertex ts:vertex_L ;
+    ts:isPedestrianZone false ;
+    ts:isToll false ;
+    ts:maxWeight "8"^^xsd:float ;
+    ts:surface ts:surface_gravel ;
+    ts:toVertex ts:vertex_H .
+
+ts:edge_e4 a ts:Edge ;
+    ts:baseWeight "4"^^xsd:float ;
+    ts:fromVertex ts:vertex_C ;
+    ts:isPedestrianZone false ;
+    ts:isToll false ;
+    ts:maxWeight "20"^^xsd:float ;
+    ts:surface ts:surface_asphalt ;
+    ts:toVertex ts:vertex_B .
+
+ts:edge_e5 a ts:Edge ;
+    ts:baseWeight "4"^^xsd:float ;
+    ts:fromVertex ts:vertex_A ;
+    ts:isPedestrianZone false ;
+    ts:isToll false ;
+    ts:maxWeight "8"^^xsd:float ;
+    ts:surface ts:surface_gravel ;
+    ts:toVertex ts:vertex_D .
+
+ts:edge_e6 a ts:Edge ;
+    ts:baseWeight "4"^^xsd:float ;
+    ts:fromVertex ts:vertex_D ;
+    ts:isPedestrianZone false ;
+    ts:isToll false ;
+    ts:maxWeight "8"^^xsd:float ;
+    ts:surface ts:surface_gravel ;
+    ts:toVertex ts:vertex_A .
+
+ts:edge_e7 a ts:Edge ;
+    ts:baseWeight "3"^^xsd:float ;
+    ts:fromVertex ts:vertex_D ;
+    ts:isPedestrianZone false ;
+    ts:isToll false ;
+    ts:maxWeight "20"^^xsd:float ;
+    ts:surface ts:surface_asphalt ;
+    ts:toVertex ts:vertex_C .
+
+ts:edge_e8 a ts:Edge ;
+    ts:baseWeight "3"^^xsd:float ;
+    ts:fromVertex ts:vertex_C ;
+    ts:isPedestrianZone false ;
+    ts:isToll false ;
+    ts:maxWeight "20"^^xsd:float ;
+    ts:surface ts:surface_asphalt ;
+    ts:toVertex ts:vertex_D .
+
+ts:edge_e9 a ts:Edge ;
+    ts:baseWeight "5"^^xsd:float ;
+    ts:fromVertex ts:vertex_B ;
+    ts:isPedestrianZone false ;
+    ts:isToll true ;
+    ts:maxWeight "20"^^xsd:float ;
+    ts:surface ts:surface_asphalt ;
+    ts:toVertex ts:vertex_E .
+
+ts:fromVertex a owl:ObjectProperty ;
+    rdfs:domain ts:Edge ;
+    rdfs:range ts:Vertex .
+
+ts:hasName a owl:DatatypeProperty ;
+    rdfs:domain ts:Vertex ;
+    rdfs:range xsd:string .
+
+ts:hasX a owl:DatatypeProperty ;
+    rdfs:domain ts:Vertex ;
+    rdfs:range xsd:float .
+
+ts:hasY a owl:DatatypeProperty ;
+    rdfs:domain ts:Vertex ;
+    rdfs:range xsd:float .
+
+ts:isPedestrianZone a owl:DatatypeProperty ;
+    rdfs:domain ts:Edge ;
+    rdfs:range xsd:boolean .
+
+ts:isToll a owl:DatatypeProperty ;
+    rdfs:domain ts:Edge ;
+    rdfs:range xsd:boolean .
+
+ts:maxWeight a owl:DatatypeProperty ;
+    rdfs:domain ts:Edge ;
+    rdfs:range xsd:float .
+
+ts:surface a owl:ObjectProperty ;
+    rdfs:domain ts:Edge ;
+    rdfs:range ts:SurfaceType .
+
+ts:toVertex a owl:ObjectProperty ;
+    rdfs:domain ts:Edge ;
+    rdfs:range ts:Vertex .
+
+ts:Constraint a owl:Class ;
+    rdfs:label "Ограничение пользователя"@ru .
+
+ts:surface_cobblestone a ts:SurfaceType ;
+    rdfs:label "Брусчатка"@ru .
+
+ts:surface_dirt a ts:SurfaceType ;
+    rdfs:label "Грунтовка"@ru .
+
+ts:surface_gravel a ts:SurfaceType ;
+    rdfs:label "Гравий"@ru .
+
+ts:vertex_F a ts:Vertex ;
+    ts:hasName "Перекрёсток Е"@ru ;
+    ts:hasX "9"^^xsd:float ;
+    ts:hasY "2"^^xsd:float .
+
+ts:vertex_H a ts:Vertex ;
+    ts:hasName "Ж/Д вокзал"@ru ;
+    ts:hasX "9"^^xsd:float ;
+    ts:hasY "6"^^xsd:float .
+
+ts:vertex_I a ts:Vertex ;
+    ts:hasName "ТЦ Столица"@ru ;
+    ts:hasX "3"^^xsd:float ;
+    ts:hasY "8"^^xsd:float .
+
+ts:vertex_J a ts:Vertex ;
+    ts:hasName "Парк Горького"@ru ;
+    ts:hasX "0"^^xsd:float ;
+    ts:hasY "8"^^xsd:float .
+
+ts:vertex_K a ts:Vertex ;
+    ts:hasName "Аэропорт"@ru ;
+    ts:hasX "12"^^xsd:float ;
+    ts:hasY "4"^^xsd:float .
+
+ts:vertex_L a ts:Vertex ;
+    ts:hasName "Промышленная зона"@ru ;
+    ts:hasX "12"^^xsd:float ;
+    ts:hasY "8"^^xsd:float .
+
+ts:SurfaceType a owl:Class ;
+    rdfs:label "Тип покрытия"@ru .
+
+ts:vertex_A a ts:Vertex ;
+    ts:hasName "Перекрёсток А"@ru ;
+    ts:hasX "0"^^xsd:float ;
+    ts:hasY "0"^^xsd:float .
+
+ts:vertex_B a ts:Vertex ;
+    ts:hasName "Перекрёсток Б"@ru ;
+    ts:hasX "3"^^xsd:float ;
+    ts:hasY "0"^^xsd:float .
+
+ts:vertex_D a ts:Vertex ;
+    ts:hasName "Перекрёсток Г"@ru ;
+    ts:hasX "0"^^xsd:float ;
+    ts:hasY "4"^^xsd:float .
+
+ts:vertex_E a ts:Vertex ;
+    ts:hasName "Перекрёсток Д"@ru ;
+    ts:hasX "6"^^xsd:float ;
+    ts:hasY "2"^^xsd:float .
+
+ts:vertex_G a ts:Vertex ;
+    ts:hasName "Площадь Ленина"@ru ;
+    ts:hasX "6"^^xsd:float ;
+    ts:hasY "6"^^xsd:float .
+
+ts:vertex_C a ts:Vertex ;
+    ts:hasName "Перекрёсток В"@ru ;
+    ts:hasX "3"^^xsd:float ;
+    ts:hasY "4"^^xsd:float .
+
+ts:Vertex a owl:Class ;
+    rdfs:label "Вершина графа"@ru .
+
+ts:surface_asphalt a ts:SurfaceType ;
+    rdfs:label "Асфальт"@ru .
+
+ts:Edge a owl:Class ;
+    rdfs:label "Ребро графа"@ru .
+
